@@ -114,6 +114,13 @@ Checks and releases: [docs/ci-cd.md](docs/ci-cd.md).
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are proposed and
 checked.
 
+## Acknowledgements
+
+Many thanks to [fsaris/home-assistant-zonneplan-one](https://github.com/fsaris/home-assistant-zonneplan-one), the
+unofficial Zonneplan integration for Home Assistant. Its work on Zonneplan's app API was the source for how this app
+logs in and talks to the charger. What this app uses of that API is described in
+[docs/zonneplan-api.md](docs/zonneplan-api.md).
+
 ## License
 
 [MIT](LICENSE)
