@@ -7,6 +7,8 @@ be full. When the car is plugged in, the app sets Zonneplan's dynamic charge pla
 so nobody has to open an app. Whether and when to charge stays Zonneplan's decision. Every phone in the household
 gets a push notification with the plan, and can skip a moment or pick another one.
 
+![Laadplanner: the home screen with the next charge moment and savings, picking another moment, the weekly schedule, and the settings](docs/images/laadplanner.png)
+
 > [!IMPORTANT]
 > This project uses Zonneplan's **unofficial** app API. It can break at any time without notice. It is **not**
 > affiliated with, endorsed by or supported by Zonneplan. Use it at your own risk.
