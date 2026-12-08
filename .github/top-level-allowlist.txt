@@ -1,0 +1,12 @@
+.dockerignore
+.gitattributes
+.github
+.gitignore
+CONTRIBUTING.md
+Dockerfile
+LICENSE
+README.md
+backend
+deploy
+docs
+frontend

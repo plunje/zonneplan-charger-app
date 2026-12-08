@@ -1,0 +1,153 @@
+/* App styles: Tailwind with the UX prototype's base (design/src/index.css), bundled fonts and three small animations (spec 007) */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe area support for iOS home indicator and notch */
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0.75rem);
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The prototype's animate-in classes come from a plugin it never installed; these replace them (research §3) */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-toast-in {
+    animation: toast-in 300ms ease-out;
+  }
+  .animate-sheet-in {
+    animation: sheet-in 300ms ease-out;
+  }
+  .animate-fade-in {
+    animation: fade-in 200ms ease-out;
+  }
+}
+
+/* The charge slider: a native range over a drawn bar, with only its thumb visible (spec 009 research §9) */
+.charge-bar {
+  --charge-thumb: 1.75rem;
+}
+
+.charge-range {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.charge-range:focus {
+  outline: none;
+}
+
+.charge-range:disabled {
+  cursor: default;
+}
+
+.charge-range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+.charge-range::-moz-range-track {
+  background: transparent;
+}
+
+.charge-range::-webkit-slider-thumb {
+  width: var(--charge-thumb);
+  height: var(--charge-thumb);
+  border-radius: 9999px;
+  border: 3px solid #0f172a;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
+  -webkit-appearance: none;
+}
+
+.charge-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--charge-thumb);
+  height: var(--charge-thumb);
+  border-radius: 9999px;
+  border: 3px solid #0f172a;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
+}
+
+.dark .charge-range::-webkit-slider-thumb {
+  border-color: #fff;
+  background: #0f172a;
+}
+
+.dark .charge-range::-moz-range-thumb {
+  border-color: #fff;
+  background: #0f172a;
+}
+
+.charge-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+.charge-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+.charge-range:disabled::-webkit-slider-thumb {
+  opacity: 0.6;
+}
+
+.charge-range:disabled::-moz-range-thumb {
+  opacity: 0.6;
+}

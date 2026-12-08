@@ -1,0 +1,29 @@
+# Dependency directories
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment
+local.settings.json
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Zonneplan live probe token cache (scripts/zonneplan-probe.ts)
+.zonneplan-probe.json*

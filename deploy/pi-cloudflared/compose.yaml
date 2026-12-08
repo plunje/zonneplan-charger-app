@@ -1,0 +1,27 @@
+# Route (c): a Raspberry Pi at home on your own domain. A named Cloudflare Tunnel publishes the app
+# at the public hostname set in the Cloudflare dashboard (e.g. laden.<your-domain>, service
+# http://app:8080). Outbound only. Needs the domain's DNS on Cloudflare (free plan).
+# Usage: cp .env.example .env, fill it in, then: docker compose up -d
+services:
+  app:
+    image: ${IMAGE}
+    # Only the app's own settings; tunnel and proxy secrets stay with their container
+    environment:
+      HOUSEHOLD_API_KEY: ${HOUSEHOLD_API_KEY}
+      PUBLIC_URL: ${PUBLIC_URL}
+      TRUST_PROXY: "true"
+      # Optional: fixed push keys; when empty the app generates and keeps its own pair in ./data
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      - app
+    restart: unless-stopped

@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/.data
+**/.env
+**/.env.*
+**/coverage
+**/*.log
+.git
+.github
+.gitignore
+.vscode
+.idea
+deploy
+docs
+Dockerfile
+.dockerignore

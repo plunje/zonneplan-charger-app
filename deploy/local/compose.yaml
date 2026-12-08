@@ -1,0 +1,22 @@
+# Try it on this machine: the app only, built from this checkout, at http://localhost:8080. No account,
+# registry login, tunnel or domain needed. Phones need HTTPS, so for real use pick one of the other
+# folders in deploy/ (see docs/self-hosting.md and docs/host-requirements.md).
+# Usage: cp .env.example .env, fill it in, mkdir data, then: docker compose up -d --build
+services:
+  app:
+    build: ../..
+    image: zonneplan-charger:local
+    environment:
+      HOUSEHOLD_API_KEY: ${HOUSEHOLD_API_KEY}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      # Set to false when a real instance already polls the same Zonneplan account
+      POLLING_ENABLED: ${POLLING_ENABLED:-true}
+      # Optional: fixed push keys; when empty the app generates and keeps its own pair in ./data
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    # Only reachable from this machine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

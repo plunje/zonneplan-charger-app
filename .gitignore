@@ -1,0 +1,61 @@
+# Node.js / npm / TypeScript
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+yarn.lock
+pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+local.settings.json
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Build outputs
+out/
+bin/
+obj/
+.vite/
+
+# Secrets / Credentials
+firebase-key.json
+*.key
+*.pem
+
+# Generated files
+**/google-services.json
+!**/google-services.json.example
+
+# OS
+Thumbs.db
+.DS_Store
+
+
+# Self-hosted instance data and secrets (spec 004)
+backend/.data/
+/data/
+deploy/*/.env
+deploy/*/data/
+deploy/*/tailscale-state/
+

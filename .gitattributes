@@ -1,0 +1,14 @@
+# Auto detect text files and normalize line endings to LF
+* text=auto
+
+# Shell scripts must use LF
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Batch files use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Windows-specific files
+*.exe binary
+*.dll binary
