@@ -1,5 +1,5 @@
 import { EntityStore } from '../clients/entity-store';
-import { DeviceToken, isDeviceTokenStale } from '../models/device-token';
+import { DeviceToken } from '../models/device-token';
 
 /** A browser PushSubscription as the app sends it (PushSubscription.toJSON()) */
 export interface PushSubscriptionInput {
@@ -60,8 +60,9 @@ export class DeviceTokenService {
   async getActiveDeviceTokens(apiKeyHash: string): Promise<DeviceToken[]> {
     const tokens = await this.tableClient.queryByPartitionKey<DeviceToken>('DeviceTokens', apiKeyHash);
 
-    // Only active devices, and no stale ones
-    return tokens.filter(token => token.isActive && !isDeviceTokenStale(token.lastHeartbeat));
+    // Only active devices. No age limit: nothing refreshes lastHeartbeat, and the push service itself
+    // reports a dead subscription (404/410), which removes the device (spec 004 FR-019)
+    return tokens.filter(token => token.isActive);
   }
 
   /**
