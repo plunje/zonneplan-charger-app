@@ -23,12 +23,3 @@ export interface DeviceToken extends StoredEntity {
     pushNotificationsEnabled: boolean;
   };
 }
-
-/**
- * Check if device token is stale (not heard from in > 30 days)
- */
-export function isDeviceTokenStale(lastHeartbeat: string, nowTime: Date = new Date()): boolean {
-  const heartbeatTime = new Date(lastHeartbeat);
-  const daysSinceHeartbeat = (nowTime.getTime() - heartbeatTime.getTime()) / (1000 * 60 * 60 * 24);
-  return daysSinceHeartbeat > 30;
-}
